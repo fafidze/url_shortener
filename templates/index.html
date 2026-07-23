@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
+        input[type="url"] { width: 70%; padding: 10px; margin-right: 5px; }
+        button { padding: 10px 15px; cursor: pointer; }
+        .result { background: #eef9ff; padding: 15px; border-radius: 6px; margin: 20px 0; border: 1px solid #bce6ff; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border-bottom: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <h2>Сервис сокращения ссылок</h2>
+    
+    <form method="POST">
+        <input type="url" name="url" placeholder="Вставьте длинную ссылку..." required>
+        <button type="submit">Сократить</button>
+    </form>
+
+    {% if short_url %}
+        <div class="result">
+            Ваша короткая ссылка: <a href="{{ short_url }}" target="_blank">{{ short_url }}</a>
+        </div>
+    {% endif %}
+
+    {% if urls %}
+        <h3>Последние сокращённые ссылки</h3>
+        <table>
+            <tr>
+                <th>Короткий код</th>
+                <th>Оригинальный URL</th>
+                <th>Переходы</th>
+            </tr>
+            {% for u in urls %}
+            <tr>
+                <td><a href="/{{ u.short_code }}" target="_blank">{{ u.short_code }}</a></td>
+                <td style="max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ u.original_url }}</td>
+                <td>{{ u.clicks }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</body>
+</html>
